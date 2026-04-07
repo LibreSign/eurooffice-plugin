@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LibreSign</title>
+  <script type="text/javascript" src="plugins.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 12px;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Theme tokens - defaults to light */
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f4f6f8;
+      --text: #1a1a1a;
+      --text-secondary: #555e6c;
+      --accent: #006eff;
+      --accent-hover: #0057cc;
+      --border: #d8dde4;
+      --btn-text: #ffffff;
+    }
+
+    body.dark {
+      --bg: #1f2330;
+      --bg-secondary: #282d3d;
+      --text: #e8ecf4;
+      --text-secondary: #9aa3b5;
+      --accent: #4fa3ff;
+      --accent-hover: #72b8ff;
+      --border: #3a4055;
+      --btn-text: #0d1117;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap img {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      transition: background 0.15s, transform 0.1s;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--btn-text);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--border); }
+
+    .btn svg {
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-wrap">
+    <img id="logo" src="resources/light/icon.png" alt="LibreSign" />
+    <span>LibreSign</span>
+  </div>
+
+  <p class="section-label">Digital Signatures</p>
+
+  <button class="btn btn-primary" id="btn-sign">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    </svg>
+    Sign Document
+  </button>
+
+  <button class="btn btn-secondary" id="btn-request">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </svg>
+    Request Signatures
+  </button>
+
+<script>
+(function (w) {
+  'use strict';
+
+  w.Asc = w.Asc || {};
+  w.Asc.plugin = w.Asc.plugin || {};
+
+  function getBaseUrl() {
+    /* The plugin iframe and Nextcloud share the same nginx origin */
+    return w.location.origin;
+  }
+
+  function applyTheme(isDark) {
+    document.body.classList.toggle('dark', isDark);
+    document.getElementById('logo').src = isDark
+      ? 'resources/dark/icon.png'
+      : 'resources/light/icon.png';
+  }
+
+  w.Asc.plugin.init = function () {
+    var base = getBaseUrl();
+
+    document.getElementById('btn-sign').addEventListener('click', function () {
+      w.open(base + '/apps/libresign/#/f/filelist/sign', '_blank');
+    });
+
+    document.getElementById('btn-request').addEventListener('click', function () {
+      w.open(base + '/apps/libresign/#/f/request', '_blank');
+    });
+
+    /* Apply initial theme */
+    if (w.Asc.plugin.theme) {
+      applyTheme(w.Asc.plugin.theme.type === 'dark');
+    }
+  };
+
+  w.Asc.plugin.onThemeChanged = function (theme) {
+    applyTheme(theme.type === 'dark');
+  };
+
+  w.Asc.plugin.button = function () {};
+
+}(window));
+</script>
+</body>
+</html>

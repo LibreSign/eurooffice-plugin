@@ -1,0 +1,28 @@
+{
+	"name": "LibreSign",
+	"baseUrl": "",
+	"nameLocale": {
+		"pt-BR": "LibreSign",
+		"en": "LibreSign"
+	},
+	"guid": "asc.{3D1A2B34-4CFB-4BEE-8C33-018C32D30A74}",
+	"version": "1.2.1",
+	"minVersion": "6.0.0",
+	"variations": [
+		{
+			"description": "LibreSign sidebar for digital signatures",
+			"url": "index.html",
+			"icons": "resources/%theme-type%(light|dark)/icon%scale%(default).png",
+			"isViewer": true,
+			"EditorsSupport": [
+				"word",
+				"pdf"
+			],
+			"isVisual": true,
+			"isModal": false,
+			"isInsideMode": true,
+			"initDataType": "none",
+			"initData": ""
+		}
+	]
+}

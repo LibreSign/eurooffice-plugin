@@ -1,0 +1,16 @@
+{
+  "name": "@libresign/eurooffice-plugin",
+  "version": "1.2.1",
+  "description": "LibreSign plugin for ONLYOFFICE/EuroOffice editors",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-config.mjs",
+    "build": "node scripts/build.mjs",
+    "sync:sdk": "curl -fsSL https://onlyoffice.github.io/sdkjs-plugins/v1/plugins.js -o plugins.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
